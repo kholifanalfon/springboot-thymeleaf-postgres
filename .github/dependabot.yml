@@ -1,0 +1,85 @@
+version: 2
+updates:
+  # Maven dependencies (pom.xml)
+  - package-ecosystem: maven
+    directory: "/"
+    schedule:
+      interval: daily
+      time: '21:00'
+      timezone: Asia/Jakarta
+    open-pull-requests-limit: 10
+    assignees:
+      - hendisantika
+    # Wait before proposing fresh releases (avoids yanked/broken versions, reduces PR noise)
+    cooldown:
+      default-days: 3
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 3
+    labels:
+      - dependencies
+      - java
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+      include: scope
+    groups:
+      spring-boot:
+        patterns:
+          - "org.springframework.boot*"
+          - "org.springframework*"
+      maven-plugins:
+        patterns:
+          - "org.apache.maven.plugins*"
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+        exclude-patterns:
+          - "org.springframework*"
+
+  # GitHub Actions used in .github/workflows
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: '21:00'
+      timezone: Asia/Jakarta
+    open-pull-requests-limit: 5
+    assignees:
+      - hendisantika
+    cooldown:
+      default-days: 3
+    labels:
+      - dependencies
+      - github-actions
+    commit-message:
+      prefix: "ci(deps)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # Docker base image (Dockerfile)
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: '21:00'
+      timezone: Asia/Jakarta
+    open-pull-requests-limit: 5
+    assignees:
+      - hendisantika
+    cooldown:
+      default-days: 3
+    labels:
+      - dependencies
+      - docker
+    commit-message:
+      prefix: "chore(docker)"
+    ignore:
+      # Stay on the JDK 25 line; major JDK upgrades are done manually
+      - dependency-name: "bellsoft/liberica-openjdk-debian"
+        update-types: [ "version-update:semver-major" ]
