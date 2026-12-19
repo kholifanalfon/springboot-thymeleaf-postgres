@@ -97,7 +97,7 @@ jobs:
 
   docker:
     name: Push image to Docker Hub
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -184,3 +184,4 @@ jobs:
           done
           $SSH "$DEV_USER@$DEV_HOST" "cd ~/$APP_DIR && docker compose ps && docker compose logs --tail=80 app"
           exit 1
+
